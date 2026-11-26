@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0913">
+  <meta name="description" content="Infinity Craft — portal de ajuda, comandos, guias e assistente para a comunidade Minecraft Bedrock.">
+  <title>Infinity Craft — Portal da comunidade</title>
+  <style>
+    :root{--bg:#090811;--surface:#12101f;--panel:#181427;--panel2:#211b34;--stroke:#38304d;--muted:#aaa0c0;--white:#f9f5ff;--purple:#a17cff;--lilac:#d7baff;--green:#83e3ba;--gold:#f5cc83;--shadow:0 22px 90px #0007}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:hidden}button,input{font:inherit}a{color:inherit;text-decoration:none}button{cursor:pointer}::selection{background:#7553c2;color:#fff}
+    .ambient{position:absolute;inset:0 0 auto;height:790px;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse 57% 70% at 81% 18%,#482c7b55,transparent 70%),radial-gradient(ellipse 47% 72% at 18% 25%,#351c6240,transparent 65%)}.ambient:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#fff1 1px,transparent 1px),linear-gradient(90deg,#fff1 1px,transparent 1px);background-size:62px 62px;mask-image:linear-gradient(to bottom,#0004,transparent 80%)}
+    .wrap{width:min(1200px,calc(100% - 44px));margin:auto;position:relative}.mini{font-size:11px;letter-spacing:.16em;font-weight:800;text-transform:uppercase}.eyebrow{color:var(--green)}.muted{color:var(--muted)}.highlight{color:var(--lilac)}
+    header{height:84px;display:flex;align-items:center;border-bottom:1px solid #ffffff14;background:#0a0913e3;backdrop-filter:blur(16px);position:sticky;top:0;z-index:20}.nav{display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:inline-flex;align-items:center;gap:12px;font-weight:950;font-size:21px;letter-spacing:-.055em;white-space:nowrap}.brand img{height:44px;width:44px;border:1px solid #6c4997;border-radius:12px;object-fit:cover}.brand span span{color:var(--purple)}nav{display:flex;align-items:center;gap:28px}nav a{font-size:13px;color:#c7bfd6;font-weight:700;transition:.2s}nav a:hover{color:white}.nav-actions{display:flex;gap:10px;align-items:center}
+    .btn{display:inline-flex;justify-content:center;align-items:center;gap:10px;border:1px solid transparent;border-radius:12px;padding:12px 18px;background:#ffffff0b;color:white;font-size:13px;font-weight:800;transition:transform .18s,background .18s,border .18s;white-space:nowrap}.btn:hover{transform:translateY(-2px)}.btn.primary{background:linear-gradient(110deg,#b58eff,#7559d8);color:#100b21;box-shadow:0 9px 35px #7559d84a}.btn.outline{border-color:#514263;background:#1d1829}.btn.dark{border-color:#39314b;background:#151122}.btn.small{padding:9px 13px;border-radius:10px}.btn.ghost{border-color:#ffffff24}.nav-toggle{display:none}
+    .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;min-height:560px;padding:66px 0 48px}.tag{display:inline-flex;align-items:center;gap:9px;padding:7px 12px;border-radius:999px;background:#9d7eff1b;border:1px solid #8e6ae851;color:#d7baff;font-size:11px;font-weight:850;letter-spacing:.09em;text-transform:uppercase}.tag .dot{width:7px;height:7px;border-radius:50%;background:#b693ff;box-shadow:0 0 13px #b693ff}h1,h2,h3,p{margin-top:0}.hero h1{font-size:clamp(46px,6vw,83px);line-height:1.025;letter-spacing:-.079em;margin:23px 0 22px;font-weight:950}.hero h1 em{font-style:normal;background:linear-gradient(110deg,#f8eaff,#a579ff 68%,#73e9c5);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{font-size:16px;max-width:545px;color:#beb5cc;line-height:1.8;margin-bottom:28px}.hero-cta{display:flex;gap:12px;flex-wrap:wrap}.hero-note{display:flex;gap:15px;align-items:center;margin-top:30px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.hero-note span{display:inline-flex;align-items:center;gap:7px}.hero-note b{color:var(--green)}
+    .stage{border:1px solid #6f578455;background:radial-gradient(ellipse at 60% 25%,#5635834e,transparent 58%),linear-gradient(140deg,#221835,#0f0c19);border-radius:25px;min-height:455px;position:relative;overflow:hidden;box-shadow:var(--shadow)}.stage:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent 97%,#fff2 100%);background-size:100% 22px;opacity:.22}.stage-star{position:absolute;width:4px;height:4px;background:#dac2ff;box-shadow:0 0 10px #d1b3ff}.s1{top:12%;left:12%}.s2{top:20%;right:17%}.s3{top:55%;left:13%}.s4{top:67%;right:12%}.s5{top:8%;left:67%}.stage-glow{position:absolute;left:50%;top:43%;width:300px;height:300px;transform:translate(-50%,-50%);border-radius:50%;background:#7449d4;filter:blur(94px);opacity:.35}.stage-logo{position:absolute;width:235px;height:235px;object-fit:cover;border-radius:29px;left:50%;top:47%;transform:translate(-50%,-50%) rotate(-4deg);border:2px solid #b18dff77;box-shadow:0 30px 80px #0008,0 0 65px #8658dd3d}.stage-tile{position:absolute;background:#171225e8;border:1px solid #6e5891;border-radius:14px;padding:12px 14px;box-shadow:0 14px 40px #0008;font-size:12px;font-weight:750}.stage-tile strong{display:block;font-size:13px;color:#fff}.stage-tile small{display:block;font-size:10px;color:#ab9cbe}.stage-tile.one{top:16%;left:7%;transform:rotate(-7deg)}.stage-tile.two{bottom:15%;right:4%;transform:rotate(5deg)}.stage-bottom{position:absolute;left:22px;bottom:21px;font-size:11px;letter-spacing:.14em;color:#aa99c9;font-weight:800}.corner{position:absolute;top:15px;right:18px;color:#d4baff;font-weight:900}
+    .pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;transform:translateY(0)}.pillar{display:flex;align-items:center;gap:13px;background:#14111f;border:1px solid #3b304b;border-radius:15px;padding:18px 17px}.pillar-icon{width:42px;height:42px;display:grid;place-items:center;flex:none;background:#a482ff17;border:1px solid #8c6de048;border-radius:12px;color:#caadff;font-size:23px}.pillar h3{font-size:13px;margin:0 0 1px}.pillar p{font-size:11px;margin:0;color:#a79db9}
+    section.section{padding:102px 0 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:26px}.section-head h2{font-size:clamp(29px,4vw,43px);line-height:1.15;letter-spacing:-.055em;margin:8px 0}.section-head p{margin:0;color:#aaa0bb;max-width:525px;font-size:13px}.grid-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.guide{background:linear-gradient(150deg,#1b1629,#12101c);border:1px solid #3a304d;padding:25px;border-radius:18px;min-height:223px;display:flex;flex-direction:column;align-items:start;text-align:left;transition:.2s}.guide:hover{border-color:#9773d9;transform:translateY(-3px);background:linear-gradient(150deg,#251c39,#161022)}.guide .iconbox{height:45px;width:45px;border-radius:11px;display:grid;place-items:center;background:#6b4aa72b;border:1px solid #7650b65a;font-size:21px;margin-bottom:21px}.guide h3{font-size:17px;letter-spacing:-.03em;margin:0 0 7px}.guide p{font-size:12px;color:#b3a9c1;line-height:1.65;margin:0 0 14px}.guide .arrow{margin-top:auto;font-size:12px;font-weight:800;color:#cfb9ff}
+    .commands-head{display:flex;justify-content:space-between;gap:15px;align-items:center;margin-bottom:18px;flex-wrap:wrap}.filters{display:flex;gap:7px;flex-wrap:wrap}.chip{border:1px solid #4e3d65;color:#aa9abb;background:#140f21;border-radius:9px;padding:9px 13px;font-size:12px;font-weight:800}.chip.active{background:#6d4aa84b;color:#e5d7ff;border-color:#9367d1}.search{background:#151120;border:1px solid #473955;border-radius:10px;padding:11px 14px;color:#fff;min-width:220px;outline:none}.search:focus{border-color:#9772e2}.search::placeholder{color:#847991}.cmd-list{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.cmd{display:flex;align-items:center;justify-content:space-between;gap:15px;background:#171321;border:1px solid #31293e;padding:17px 18px;border-radius:12px;min-height:78px}.cmd code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:#d0b3ff;font-weight:800;font-size:13px}.cmd p{font-size:11px;color:#a99eb8;margin:3px 0 0}.copy{border:1px solid #4d3b65;background:#261e36;color:#e7d7ff;border-radius:8px;padding:7px 10px;flex:none;font-weight:800;font-size:11px}
+    .feature{display:grid;grid-template-columns:1fr 1fr;gap:30px;padding:30px;background:linear-gradient(135deg,#211932,#12101e);border:1px solid #5a3f7d;border-radius:23px;box-shadow:var(--shadow)}.feature-content{padding:24px 12px 24px 18px;display:flex;flex-direction:column;justify-content:center}.feature h2{font-size:clamp(30px,4vw,46px);line-height:1.12;letter-spacing:-.065em;margin:15px 0}.feature p{font-size:13px;color:#bfb2ce;line-height:1.85}.feature ul{padding-left:20px;color:#c8bdd3;font-size:13px;line-height:2}.chat-preview{background:#0d0b17;border:1px solid #514164;border-radius:19px;overflow:hidden;display:flex;flex-direction:column;min-height:395px}.chat-header{display:flex;align-items:center;gap:12px;padding:15px;border-bottom:1px solid #40334f;background:#181323}.avatar{width:37px;height:37px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(145deg,#ae81ff,#4e3376);font-weight:1000;color:#fff;font-size:21px}.chat-header strong{display:block;font-size:13px}.chat-header small{display:block;color:#8fe7bb;font-size:10px}.chat-messages{height:285px;min-height:200px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:17px;scrollbar-width:thin}.bubble{max-width:93%;border-radius:13px;padding:10px 13px;font-size:12px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}.bubble.ai{background:#282039;border:1px solid #514069;align-self:flex-start;border-top-left-radius:3px}.bubble.user{background:#6f50b6;color:#fff;align-self:flex-end;border-top-right-radius:3px}.chat-form{display:flex;gap:8px;padding:12px;border-top:1px solid #342941}.chat-form input{flex:1;min-width:0;border:1px solid #433551;background:#1c1729;border-radius:10px;padding:10px 12px;outline:none;color:#fff;font-size:12px}.chat-form input:focus{border-color:#9d7aeb}.chat-form button{border:none;background:#9c78ec;color:#160f24;font-weight:1000;border-radius:10px;padding:0 16px}.suggest{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 12px}.suggest button{background:#1d172b;border:1px solid #49365e;border-radius:8px;color:#c6b6df;padding:7px 9px;font-size:10px}
+    .community{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;padding:32px;border-radius:21px;background:radial-gradient(circle at 90% 30%,#5f3b9850,transparent 55%),#21182f;border:1px solid #705395}.community h2{font-size:29px;letter-spacing:-.055em;margin:8px 0}.community p{font-size:13px;color:#bcafd0;margin:0;max-width:570px}.faq{display:grid;grid-template-columns:1fr 1fr;gap:12px}details{border:1px solid #443751;background:#161220;border-radius:12px;padding:16px 18px}summary{cursor:pointer;font-weight:800;font-size:13px}details p{margin:11px 0 0;color:#afa5be;font-size:12px}footer{margin-top:105px;border-top:1px solid #392e49;padding:32px 0 38px;color:#8f839d;font-size:12px}.footerline{display:flex;align-items:center;justify-content:space-between;gap:20px}.footerline a{color:#cbb5ef}
+    .modal-backdrop{position:fixed;inset:0;background:#05030bc9;backdrop-filter:blur(8px);z-index:50;display:none;place-items:center;padding:20px}.modal-backdrop.show{display:grid}.modal{width:min(540px,100%);background:#1a1528;border:1px solid #685087;box-shadow:0 20px 100px #000a;border-radius:19px;padding:25px;position:relative}.modal h2{letter-spacing:-.04em;font-size:26px;margin:10px 0}.modal p{color:#c1b3cf;font-size:13px;line-height:1.9}.modal .close{position:absolute;top:13px;right:13px;border:1px solid #544369;background:#261c35;color:white;width:33px;height:33px;border-radius:9px}.modal ol{color:#c2b4d0;font-size:13px;padding-left:20px;line-height:2}.modal .tag{margin-top:10px}
+    .toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,80px);background:#322447;border:1px solid #a57fdb;padding:10px 18px;border-radius:12px;z-index:80;box-shadow:var(--shadow);font-size:12px;opacity:0;transition:.3s;pointer-events:none}.toast.show{transform:translate(-50%,0);opacity:1}
+    .mobile-links{display:none} .empty{grid-column:1/-1;color:#b9aac8;text-align:center;padding:24px;border:1px dashed #574068;border-radius:12px}.linkunderline{color:#dabfff;text-decoration:underline;text-underline-offset:4px}
+    @media(max-width:980px){nav{gap:14px}.hero{gap:18px}.pillar{padding:14px;gap:8px}.stage{min-height:420px}.grid-cards{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:720px){.wrap{width:min(100% - 32px,1200px)}header{height:68px}.brand{font-size:17px}.brand img{width:37px;height:37px}nav{display:none}.nav-actions .btn{display:none}.nav-toggle{display:inline-flex;background:#21182e;color:#efddff;border:1px solid #55406d;border-radius:9px;padding:8px 11px;font-size:12px;font-weight:800}.mobile-links.show{display:flex}.mobile-links{position:absolute;top:68px;left:0;right:0;z-index:40;background:#130f21;border-bottom:1px solid #4b3a63;padding:14px 18px;gap:10px;flex-direction:column}.mobile-links a{padding:10px;color:#efddff;font-weight:750}.hero{grid-template-columns:1fr;padding:48px 0 24px;min-height:initial}.hero h1{font-size:clamp(44px,12vw,64px);max-width:590px}.hero p{font-size:14px}.stage{min-height:310px}.stage-logo{height:185px;width:185px;top:49%}.stage-tile.one{top:12%;left:4%}.stage-tile.two{bottom:12%;right:3%}.stage-bottom{bottom:12px}.pillars{grid-template-columns:repeat(2,1fr)}.pillar{padding:13px}.pillar-icon{height:36px;width:36px}.section{padding-top:70px!important}.section-head{display:block}.grid-cards{grid-template-columns:1fr}.guide{min-height:180px;padding:21px}.feature{grid-template-columns:1fr;padding:16px;gap:10px}.feature-content{padding:17px 10px}.feature h2{font-size:34px}.cmd-list{grid-template-columns:1fr}.commands-head{align-items:stretch}.search{width:100%}.chat-preview{min-height:370px}.community{grid-template-columns:1fr;padding:24px}.faq{grid-template-columns:1fr}.footerline{flex-wrap:wrap}}
+    @media (prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#inicio" aria-label="Infinity Craft início"><img src="logo.png" alt="Logo Infinity Craft"><span>Infinity <span>Craft</span></span></a>
+      <nav aria-label="Navegação principal"><a href="#inicio">Início</a><a href="#guias">Guias</a><a href="#comandos">Comandos</a><a href="#ia">Infinity AI</a><a href="#comunidade">Comunidade</a></nav>
+      <div class="nav-actions"><a class="btn small primary" id="headerDiscord" href="https://discord.gg/JUx36hhDpB" target="_blank" rel="noopener noreferrer">Entrar na comunidade ↗</a><button class="nav-toggle" id="menuToggle" aria-expanded="false">☰ Menu</button></div>
+    </div>
+    <div class="mobile-links" id="mobileNav"><a href="#guias">Guias</a><a href="#comandos">Comandos</a><a href="#ia">Infinity AI</a><a href="#comunidade">Comunidade</a></div>
+  </header>
+  <main>
+    <div class="wrap" id="inicio">
+      <section class="hero" aria-label="Boas-vindas">
+        <div>
+          <span class="tag"><span class="dot"></span> Aventure-se no Bedrock</span>
+          <h1>Seu mundo.<br><em>Sem limites.</em></h1>
+          <p>Bem-vindo ao portal da <strong>Infinity Craft</strong>. Aprenda os sistemas do Survival, conheça os comandos e receba ajuda do nosso assistente — tudo em um só lugar.</p>
+          <div class="hero-cta"><a class="btn primary" href="#ia">✦ Conversar com a Infinity AI</a><a class="btn outline" href="#guias">Explorar guias ↗</a></div>
+          <div class="hero-note"><span>◆ <b>Minecraft Bedrock</b></span><span>✦ Economia e clãs</span><span>◇ Comunidade no Discord</span></div>
+        </div>
+        <div class="stage" aria-label="Arte visual Infinity Craft">
+          <div class="stage-glow"></div><div class="stage-star s1"></div><div class="stage-star s2"></div><div class="stage-star s3"></div><div class="stage-star s4"></div><div class="stage-star s5"></div>
+          <img class="stage-logo" src="logo.png" alt="Emblema Infinity Craft">
+          <div class="stage-tile one">✦ <strong>SURVIVAL</strong><small>Explore e evolua</small></div><div class="stage-tile two">♜ <strong>CLÃS & ECONOMIA</strong><small>Construa sua história</small></div>
+          <span class="corner">∞</span><div class="stage-bottom">INFINITY CRAFT / COMMUNITY HUB</div>
+        </div>
+      </section>
+      <div class="pillars" aria-label="Recursos da comunidade">
+        <div class="pillar"><div class="pillar-icon">▣</div><div><h3>Survival</h3><p>Explore seu mundo</p></div></div>
+        <div class="pillar"><div class="pillar-icon">◈</div><div><h3>Economia</h3><p>Negocie e progrida</p></div></div>
+        <div class="pillar"><div class="pillar-icon">♜</div><div><h3>Clãs</h3><p>Forme sua equipe</p></div></div>
+        <div class="pillar"><div class="pillar-icon">✧</div><div><h3>Eventos</h3><p>Participe do servidor</p></div></div>
+      </div>
+    </div>
+
+    <section class="section" id="guias"><div class="wrap">
+      <div class="section-head"><div><span class="mini eyebrow">CENTRAL DE AJUDA</span><h2>Aprenda. Explore. Evolua.</h2></div><p>Guias rápidos baseados nos recursos do add-on da Infinity Craft. Detalhes e regras podem variar conforme a configuração do servidor.</p></div>
+      <div class="grid-cards" id="guideCards"></div>
+    </div></section>
+
+    <section class="section" id="comandos"><div class="wrap">
+      <div class="section-head"><div><span class="mini eyebrow">WIKI DA COMUNIDADE</span><h2>Comandos essenciais.</h2></div><p>Comandos presentes no pacote Infinity Craft v4.1. A disponibilidade depende da versão ativa no servidor.</p></div>
+      <div class="commands-head"><div class="filters"><button class="chip active" data-filter="todos">Todos</button><button class="chip" data-filter="jogador">Jogadores</button><button class="chip" data-filter="staff">Staff / OP</button></div><input id="cmdSearch" class="search" type="search" placeholder="Buscar um comando..." aria-label="Buscar comandos"></div>
+      <div class="cmd-list" id="cmdList"></div>
+    </div></section>
+
+    <section class="section" id="ia"><div class="wrap">
+      <div class="feature">
+        <div class="feature-content"><span class="mini eyebrow">SEU GUIA NO SERVIDOR</span><h2>Conheça a<br><span class="highlight">Infinity AI.</span></h2><p>Pergunte sobre comandos, clãs, economia, proteção de áreas ou como falar com a equipe. O modo básico responde usando as informações confirmadas do projeto.</p><ul><li>Respostas em português</li><li>Dicas práticas para começar</li><li>Comandos com explicações</li><li>Preparada para conectar IA generativa</li></ul><span class="tag" id="aiModeBadge">● Guia inteligente local</span></div>
+        <div class="chat-preview" aria-label="Chat Infinity AI">
+          <div class="chat-header"><div class="avatar">∞</div><div><strong>Infinity AI</strong><small id="aiModeText">Assistente local · informações do servidor</small></div></div>
+          <div class="chat-messages" id="chatMessages" role="log" aria-live="polite" aria-label="Mensagens do assistente"><div class="bubble ai">E aí! 👋 Sou a Infinity AI. Posso explicar os comandos e sistemas da Infinity Craft. Quer começar por onde?</div></div>
+          <div class="suggest" id="suggestions"><button data-question="Como começo no servidor?">Como começar?</button><button data-question="Quais são os comandos?">Comandos</button><button data-question="Como faço uma denúncia?">Denúncias</button></div>
+          <form class="chat-form" id="chatForm"><input id="chatInput" aria-label="Escrever mensagem para Infinity AI" type="text" maxlength="500" autocomplete="off" placeholder="Pergunte algo à Infinity AI..." required><button type="submit" id="sendBtn" aria-label="Enviar mensagem">➤</button></form>
+        </div>
+      </div>
+    </div></section>
+
+    <section class="section" id="perguntas"><div class="wrap">
+      <div class="section-head"><div><span class="mini eyebrow">DÚVIDAS FREQUENTES</span><h2>Respostas rápidas.</h2></div></div>
+      <div class="faq"><details><summary>Como encontro o IP do servidor?</summary><p>O endereço ainda não foi cadastrado neste site. Confira as informações de acesso no Discord oficial da Infinity Craft.</p></details><details><summary>Tem como denunciar um jogador?</summary><p>Na versão v4.1 do add-on, há o comando <code>/denunciar</code>, que abre um formulário. Também é possível procurar a equipe no Discord.</p></details><details><summary>Quais são as regras?</summary><p>Use <code>/regras</code> no jogo para descobrir onde consultar as regras oficiais. O site não substitui as regras definidas pela administração.</p></details><details><summary>Existe um sistema de clãs?</summary><p>O pacote do servidor inclui sistemas de clãs, mas criação, requisitos e comandos específicos dependem da configuração ativa. Use <code>/ajuda</code> para consultar os menus.</p></details></div>
+    </div></section>
+
+    <section class="section" id="comunidade"><div class="wrap"><div class="community"><div><span class="mini eyebrow">CONSTRUA ESSA HISTÓRIA COM A GENTE</span><h2>Faça parte da Infinity Craft.</h2><p>Encontre a equipe, acompanhe anúncios, mande sugestões e participe da comunidade no Discord oficial.</p></div><a class="btn primary" href="https://discord.gg/JUx36hhDpB" target="_blank" rel="noopener noreferrer">Entrar no Discord ↗</a></div></div></section>
+  </main>
+  <footer><div class="wrap footerline"><span>© <span id="ano"></span> Infinity Craft · Portal comunitário não oficial da Mojang/Microsoft.</span><span>Feito para a comunidade Bedrock · <a href="#inicio">Voltar ao topo ↑</a></span></div></footer>
+  <div id="guideModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true"><div class="modal"><button class="close" id="closeModal" aria-label="Fechar guia">✕</button><span class="tag">GUIA INFINITY CRAFT</span><h2 id="modalTitle"></h2><p id="modalIntro"></p><ol id="modalSteps"></ol><a class="btn primary" href="#ia" id="modalAsk">Perguntar à Infinity AI ↗</a></div></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script>
+    // CONFIGURACAO DO SITE — EDITE APENAS A URL QUANDO PUBLICAR O WORKER.
+    const CONFIG = {
+      discord: "https://discord.gg/JUx36hhDpB",
+      workerUrl: "", // Ex.: "https://infinity-ai.seuusuario.workers.dev"
+      // Se ainda nao houver Worker, o chat funciona como guia inteligente LOCAL.
+    };
+
+    // Dados baseados no add-on Infinity Craft v4.1; verifique no servidor ativo.
+    const GUIAS = [
+      {icon:"✦",title:"Primeiros passos",desc:"Começou agora? Aprenda a se orientar e encontrar ajuda.",intro:"Seja bem-vindo! Estes passos ajudam a conhecer as ferramentas básicas da Infinity Craft.",steps:["Entre no servidor usando as informações divulgadas no Discord oficial.","Digite /ajuda para abrir a central de comandos.","Use /online para ver quantos jogadores estão conectados.","Consulte /regras e siga as orientações da equipe."]},
+      {icon:"◈",title:"Economia & mercado",desc:"Entenda onde encontrar os recursos de comércio e negociação.",intro:"O add-on da Infinity Craft inclui funcionalidades de economia, mercado e trocas.",steps:["Explore os menus oficiais do servidor e a central /ajuda.","Consulte quais opções de comércio estão disponíveis na versão ativa.","Confirme valores e condições dentro do jogo antes de trocar recursos.","Se não encontrar uma função, consulte /suporte ou a equipe."]},
+      {icon:"♜",title:"Sistema de clãs",desc:"Junte seus amigos e descubra as funcionalidades dos clãs.",intro:"Há recursos de clãs no pacote Infinity Craft; cada servidor pode ter configurações diferentes.",steps:["Abra a central /ajuda para localizar a opção de clãs.","Confira os requisitos e permissões indicados nos menus do jogo.","Organize seu grupo e respeite as regras da comunidade.","Em caso de dúvida, pergunte à staff no Discord."]},
+      {icon:"⚑",title:"Eventos da comunidade",desc:"Saiba onde acompanhar atividades e novidades da equipe.",intro:"A Infinity Craft dispõe de um sistema de eventos. As datas dependem de anúncios oficiais.",steps:["Acompanhe o Discord para saber de eventos anunciados.","Confira regras e horários de cada atividade antes de participar.","Respeite as orientações dos organizadores.","Você também pode sugerir ideias com /sugestao."]},
+      {icon:"◇",title:"Proteção e zonas",desc:"Entenda o que são áreas protegidas e como consultá-las.",intro:"O add-on v4.1 inclui comandos de consulta a zonas e ferramentas de gerenciamento para operadores.",steps:["Use /zonas para ver as zonas disponíveis.","Use /zonainfo para conferir as condições da zona em que você está.","Somente staff com OP pode configurar ou remover zonas.","Reporte problemas de proteção à equipe por /denunciar ou /suporte."]},
+      {icon:"☷",title:"Suporte & denúncias",desc:"Descubra como falar com a staff e enviar sugestões.",intro:"O pacote v4.1 disponibiliza ferramentas de contato e formulários para a comunidade.",steps:["Use /suporte para encontrar o canal de atendimento.","Para denunciar, digite /denunciar e siga o formulário.","Para mandar uma ideia, use /sugestao.","Se preferir, entre no Discord pelo comando /svdc."]}
+    ];
+
+    const COMANDOS = [
+      ["/ajuda","Central de comandos e menus","jogador"],
+      ["/svdc","Convite para o Discord oficial","jogador"],
+      ["/regras","Onde consultar as regras oficiais","jogador"],
+      ["/suporte","Informações de contato com a equipe","jogador"],
+      ["/sobre","Informações sobre o servidor","jogador"],
+      ["/online","Jogadores conectados","jogador"],
+      ["/staffonline","Equipe conectada","jogador"],
+      ["/coords","Suas coordenadas","jogador"],
+      ["/horario","Horário do mundo","jogador"],
+      ["/dimensao","Sua dimensão atual","jogador"],
+      ["/zonas","Listar zonas existentes","jogador"],
+      ["/zonainfo","Informações da zona atual","jogador"],
+      ["/denunciar","Abrir formulário de denúncia","jogador"],
+      ["/sugestao","Enviar uma sugestão","jogador"],
+      ["/zpos1","Marcar o primeiro canto da zona","staff"],
+      ["/zpos2","Marcar o segundo canto da zona","staff"],
+      ["/zc <nome>","Criar uma zona após marcar os cantos","staff"],
+      ["/zmenu","Menu de gerenciamento de zonas","staff"],
+      ["/zcfg <nome> ...","Configurar opções de uma zona","staff"],
+      ["/denuncias","Gerenciar denúncias recebidas","staff"],
+      ["/avisar","Enviar aviso pelo formulário","staff"]
+    ];
+
+    // Banco de respostas LOCAL: não é um modelo generativo.
+    const CONHECIMENTO = [
+      {palavras:"comecar comeco iniciar inicio iniciante novo primeiro primeiros passos servidor",resposta:"Para começar na Infinity Craft: confira o endereço no Discord oficial, entre no Bedrock, use /ajuda para abrir a central de comandos e /regras para encontrar as regras oficiais. O convite é: " + CONFIG.discord + "."},
+      {palavras:"oi ola salve eae bom dia boa tarde boa noite",resposta:"Salve! 👋 Bem-vindo à Infinity Craft. Posso ajudar com comandos, economia, clãs, denúncias, zonas e Discord. O que quer saber?"},
+      {palavras:"entrar ip endereco porta conectar jogar servidor bedrock",resposta:"Para entrar na Infinity Craft, consulte o endereço e a porta divulgados no Discord oficial: " + CONFIG.discord + " . O IP ainda não foi cadastrado neste site, então não vou inventar um."},
+      {palavras:"comandos comando ajuda atalhos menu central",resposta:"Use /ajuda para abrir a central de comandos. Alguns comandos públicos são /svdc, /online, /coords, /regras, /denunciar, /sugestao e /zonas. Veja a seção Comandos do site. Eles são documentados no add-on v4.1; confirme a versão ativa no servidor."},
+      {palavras:"discord convite link grupo comunidade",resposta:"O convite do Discord da Infinity Craft é: " + CONFIG.discord + " . No jogo, você também pode consultar /svdc ou /discord."},
+      {palavras:"regra regras proibido permitido punicao ban",resposta:"As regras oficiais devem ser consultadas no Discord. No add-on v4.1, /regras indica onde encontrá-las. Não vou inventar regras nem punições."},
+      {palavras:"dinheiro economia moeda moedas ganhar vender comprar mercado trade loja negociar negociar itens",resposta:"A Infinity Craft possui sistemas de economia, mercado e trocas no add-on. Abra /ajuda e explore os menus disponíveis. Valores, formas de ganhar moeda e preços dependem da configuração do servidor."},
+      {palavras:"cla clas clã clãs equipe guilda criar fundar sair membros",resposta:"O pacote inclui funcionalidades de clãs! Confira /ajuda e os menus do servidor para ver como criar ou administrar um grupo. Não tenho os requisitos e custos oficiais da versão ativa."},
+      {palavras:"evento eventos torneio horario agenda participar premios",resposta:"A Infinity Craft tem sistema de eventos, mas não tenho agenda ao vivo. Acompanhe o Discord para horários, regras e anúncios oficiais. Você pode enviar ideias com /sugestao."},
+      {palavras:"denuncia denunciar hack hacker trapaça report reportar infracao jogador",resposta:"Para reportar um problema, use /denunciar no jogo (pacote v4.1) e preencha o formulário. Também pode falar com a equipe pelo Discord. Envie informações verdadeiras e úteis."},
+      {palavras:"sugestao sugestoes ideia ideias melhoria feedback",resposta:"Boa! Use /sugestao para enviar uma ideia à equipe no servidor, ou compartilhe no Discord oficial."},
+      {palavras:"zona zonas protecao proteger construir spawn pvp quebrar colocar interagir grief",resposta:"Na v4.1, /zonas lista áreas protegidas e /zonainfo mostra a situação da zona atual. Criar e configurar zonas exige OP; jogadores comuns devem falar com a equipe."},
+      {palavras:"staff moderador admin operador op suporte atendimento ajuda equipe",resposta:"Você pode procurar a equipe pelo comando /suporte e consultar /staffonline. No Discord oficial também há contato com a administração. Comandos de staff exigem OP."},
+      {palavras:"online pessoas jogadores quantos lotado servidor status",resposta:"No jogo, use /online para consultar quantos jogadores estão conectados. Este site não tem acesso em tempo real à lista do servidor."},
+      {palavras:"coordenadas coords xyz posicao onde localizacao",resposta:"Use /coords ou /xyz para ver suas coordenadas atuais dentro do jogo."},
+      {palavras:"hora horario tempo mundo dia noite dimensao nether end",resposta:"Os comandos /horario e /dimensao mostram, respectivamente, o horário do mundo e sua dimensão atual (na versão v4.1)."},
+      {palavras:"staff criar zona zpos1 zpos2 zc zcfg zmenu",resposta:"Se você tem OP: marque dois cantos com /zpos1 e /zpos2, crie com /zc nome e use /zmenu para gerenciar. Para proteção de PvP, por exemplo, /zcfg nome pvp false. Teste primeiro em um mundo de testes."}
+    ];
+
+    const $ = id => document.getElementById(id);
+    const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9/]+/g," ").trim();
+    const words = text => norm(text).split(/\s+/).filter(t=>t.length>2 || t.startsWith('/'));
+    const escapeHtml = text => String(text).replace(/[&<>"']/g, s=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"})[s]);
+    let modalReturnFocus = null;
+
+    function drawGuides(){
+      $("guideCards").innerHTML = GUIAS.map((g,i)=>`<button class="guide" data-index="${i}"><span class="iconbox">${g.icon}</span><h3>${g.title}</h3><p>${g.desc}</p><span class="arrow">Ler guia ↗</span></button>`).join("");
+      $("guideCards").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>openGuide(Number(b.dataset.index))));
+    }
+    function openGuide(i){
+      const guide=GUIAS[i];if(!guide)return;
+      modalReturnFocus=document.activeElement;
+      $("modalTitle").textContent=guide.title;
+      $("modalIntro").textContent=guide.intro;
+      $("modalSteps").innerHTML=guide.steps.map(x=>`<li>${escapeHtml(x)}</li>`).join("");
+      $("guideModal").classList.add("show");$("guideModal").setAttribute("aria-hidden","false");$("closeModal").focus();
+      document.body.style.overflow="hidden";
+    }
+    function closeGuide(){
+      $("guideModal").classList.remove("show");$("guideModal").setAttribute("aria-hidden","true");document.body.style.overflow="";
+      if(modalReturnFocus)modalReturnFocus.focus();
+    }
+    $("closeModal").addEventListener("click",closeGuide);
+    $("guideModal").addEventListener("click",e=>{if(e.target===$("guideModal"))closeGuide()});
+    $("modalAsk").addEventListener("click",closeGuide);
+    document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("guideModal").classList.contains("show"))closeGuide()});
+
+    let cmdFilter="todos";
+    function drawCommands(){
+      const q=norm($("cmdSearch").value);
+      const result=COMANDOS.filter(([cmd,desc,role])=>(cmdFilter==="todos"||role===cmdFilter)&&norm(cmd+" "+desc).includes(q));
+      $("cmdList").innerHTML=result.length?result.map(([cmd,desc,role])=>`<article class="cmd"><div><code>${escapeHtml(cmd)}</code><p>${escapeHtml(desc)}${role==="staff"?" · apenas OP":""}</p></div><button class="copy" data-command="${escapeHtml(cmd)}" aria-label="Copiar ${escapeHtml(cmd)}">Copiar</button></article>`).join(""):'<div class="empty">Nenhum comando encontrado.</div>';
+      $("cmdList").querySelectorAll(".copy").forEach(b=>b.addEventListener("click",()=>copyText(b.dataset.command)));
+    }
+    let toastTimer;
+    function notify(text){const t=$("toast");t.textContent=text;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2300)}
+    async function copyText(t){try{await navigator.clipboard.writeText(t);notify("Comando copiado!")}catch{notify("Selecione e copie: "+t)}}
+    $("cmdSearch").addEventListener("input",drawCommands);
+    document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{cmdFilter=b.dataset.filter;document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("active",x===b));drawCommands()}));
+
+    // Local: match de termos por assunto, com respostas limitadas ao que foi documentado.
+    function localAnswer(question){
+      const query=norm(question), qset=new Set(words(question));
+      let winner=null,best=0;
+      CONHECIMENTO.forEach((k,index)=>{
+        const tokens=words(k.palavras),match=tokens.filter(t=>qset.has(t));
+        let score=match.length;
+        // Termos específicos recebem mais peso do que cumprimentos.
+        if(k.palavras.startsWith("oi ola"))score*=.33;
+        if(match.some(t=>t.length>=7))score+=.4;
+        if(score>best){best=score;winner=k;}
+      });
+      if(query.includes("/zpos") || query.includes("/zcfg"))return CONHECIMENTO[CONHECIMENTO.length-1].resposta;
+      return best>=.7&&winner?winner.resposta:"Ainda não tenho uma resposta confirmada sobre isso no banco de informações da Infinity Craft. Tenta perguntar sobre /ajuda, clãs, economia, zonas, denúncias ou Discord. Para detalhes específicos, consulta a staff no servidor.";
+    }
+
+    const history=[];
+    function appendMessage(type,text){
+      const el=document.createElement("div");el.className="bubble "+type;el.textContent=text;
+      $("chatMessages").appendChild(el);$("chatMessages").scrollTop=$("chatMessages").scrollHeight;
+      return el;
+    }
+    async function answerAI(question){
+      const endpoint=CONFIG.workerUrl.trim();
+      if(!endpoint)return localAnswer(question);
+      const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),14000);
+      try{
+        const response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:question,history:history.slice(-6)}),signal:controller.signal});
+        if(!response.ok)throw Error("Falha de conexão");
+        const data=await response.json();
+        if(!data.reply||typeof data.reply!=="string")throw Error("Resposta inválida");
+        return data.reply.slice(0,1700);
+      }catch(e){return "A IA online não respondeu agora. Vou usar o guia local:\n\n"+localAnswer(question)}
+      finally{clearTimeout(timeout)}
+    }
+    let sending=false;
+    async function ask(question){
+      const q=String(question).trim().slice(0,500);if(!q||sending)return;
+      sending=true;$("sendBtn").disabled=true;$("suggestions").hidden=true;
+      appendMessage("user",q);
+      $("chatInput").value="";
+      const pending=appendMessage("ai","Infinity AI está consultando as informações...");
+      const result=await answerAI(q);
+      pending.textContent=result;
+      $("chatMessages").scrollTop=$("chatMessages").scrollHeight;
+      history.push({role:"user",content:q},{role:"assistant",content:result});if(history.length>8)history.splice(0,history.length-8);
+      sending=false;$("sendBtn").disabled=false;$("chatInput").focus();
+    }
+    $("chatForm").addEventListener("submit",e=>{e.preventDefault();ask($("chatInput").value)});
+    $("suggestions").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>ask(b.dataset.question)));
+    $("ano").textContent=new Date().getFullYear();
+    $("menuToggle").addEventListener("click",()=>{const m=$("mobileNav"),opened=m.classList.toggle("show");$("menuToggle").setAttribute("aria-expanded",String(opened))});
+    $("mobileNav").querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{$("mobileNav").classList.remove("show");$("menuToggle").setAttribute("aria-expanded","false")}));
+    if(CONFIG.workerUrl){$("aiModeText").textContent="IA conectada · Cloudflare Workers AI";$("aiModeBadge").textContent="● IA conectada"}
+    drawGuides();drawCommands();
+  </script>
+</body>
+</html>
